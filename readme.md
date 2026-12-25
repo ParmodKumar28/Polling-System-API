@@ -1,66 +1,97 @@
 # Polling System API
 
-## Description
-- The Polling System API is a powerful platform designed to facilitate voting processes for questions and options.
- This API allows users to create, manage, and vote on questions, providing a flexible and scalable solution for polling needs.
+A REST API for creating polls and collecting votes, built with Node.js, Express and MongoDB.
+
+**Live API:** https://polling-system-api-50ap.onrender.com<br>
+**Video demo:** https://youtu.be/7m4eu4MtjRQ
 
 ## Features
-- Creation of questions with multiple options
-- Adding, editing, and deleting options
-- Voting on options within a question
-- Comprehensive error handling for various scenarios
-- Easy-to-use RESTful endpoints
 
-## Installation Guide
-Prerequisites
-- Node.js (v14.0.0 or higher)
-- MongoDB
+- Create questions with as many options as you like
+- Vote for an option with a link
+- See a question with all its options and vote counts
+- Options and questions that already have votes can't be deleted
 
-## Setup Steps
-1. Clone the repository:
-- git clone <repository-url>
-- cd polling-system-api
+## Tech Stack
 
-2. Install dependencies:
-- npm install
+| Part | Technology |
+| --- | --- |
+| Server | Node.js, Express |
+| Database | MongoDB, Mongoose |
 
-3. Set up environment variables:
-- Create a .env file in the root directory.
-- Add the following environment variables:
-- PORT=8000
-- MONGO_DB=<your-mongodb-connection-string>
+## Getting Started
 
-4. Start the server:
-- npm start
+You need [Node.js](https://nodejs.org) and a MongoDB database (local or Atlas).
 
-## API Routes
-* Create a Question:
-* Endpoint: POST /api/questions/create
-* Body: { "title": "Your Question Title" }
+```bash
+git clone https://github.com/ParmodKumar28/Polling-System-API.git
+cd Polling-System-API
+npm install
+```
 
-### Add Option to Question:
-* Endpoint: POST /api/questions/:id/options/create
-* Params: id (Question ID)
-* Body: { "text": "Your Option Text" }
+Create a `.env` file in the main folder:
 
-### Get Question by ID:
-* Endpoint: GET /api/questions/:id
-* Params: id (Question ID)
+```env
+PORT=8000
+MONGO_DB=mongodb://127.0.0.1:27017/polling-system
+```
 
-### Delete Question by ID:
-* Endpoint: DELETE /api/questions/:id/delete
-* Params: id (Question ID)
-* Options
+Start the server:
 
-### Delete Option by ID:
-* Endpoint: DELETE /api/options/:id/delete
-* Params: id (Option ID)
+```bash
+npm start
+```
 
-### Add Vote to Option:
-* Endpoint: GET /api/options/:id/add_vote
-* Params: id (Option ID)
+The API runs at `http://localhost:8000`.
 
-# You can get the github repository of this project also.
-- Github Repository:- https://github.com/ParmodKumar28/Polling-System-API
-- Youtube Video:- https://youtu.be/7m4eu4MtjRQ?si=9UuMu9IAeeUwcRUo
-- Hosted Url:- https://polling-system-api-50ap.onrender.com/
+## API Endpoints
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| POST | `/api/questions/create` | Create a question (`title`) |
+| POST | `/api/questions/:id/options/create` | Add an option (`text`) |
+| GET | `/api/questions/:id` | See a question, its options and votes |
+| DELETE | `/api/questions/:id/delete` | Delete a question |
+| GET | `/api/options/:id/add_vote` | Vote for an option |
+| DELETE | `/api/options/:id/delete` | Delete an option |
+
+## Example
+
+`GET /api/questions/:id` returns:
+
+```json
+{
+  "success": true,
+  "msg": "Question found successfully.",
+  "question": {
+    "_id": "6b2e6fd8f6ed26eb816b73bb",
+    "title": "Which bike would you ride to Ladakh?",
+    "options": [
+      {
+        "_id": "6b2e6fd8f6ed26eb816b73be",
+        "text": "Adventure tourer",
+        "question": "6b2e6fd8f6ed26eb816b73bb",
+        "votes": 1,
+        "link_to_vote": "http://localhost:8000/api/options/6b2e6fd8f6ed26eb816b73be/add_vote"
+      }
+    ]
+  }
+}
+```
+
+## Project Structure
+
+```
+Polling-System-API/
+├── config/            # MongoDB connection
+├── src/
+│   ├── Middlewares/   # Error class
+│   └── features/
+│       ├── question/  # Routes, controller and model
+│       └── option/    # Routes, controller and model
+└── index.js           # App entry point
+```
+
+## Author
+
+**Parmod Kumar** – [@ParmodKumar28](https://github.com/ParmodKumar28)
